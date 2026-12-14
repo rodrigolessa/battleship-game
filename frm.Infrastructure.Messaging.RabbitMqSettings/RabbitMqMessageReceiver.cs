@@ -49,9 +49,9 @@ public class RabbitMqMessageReceiver
             try
             {
                 // using var scope = _serviceProvider.CreateScope();
-                // var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
+                // var mediator = scope.ServiceProvider.GetRequiredService<IMyMediator>();
                 //
-                // await mediator.Send(command, stoppingToken);
+                // await mediator.SendAsync(command, stoppingToken);
                 //await handleMessageAsync(message);
                 await _channel.BasicAckAsync(ea.DeliveryTag, false, cancellationToken);
             }

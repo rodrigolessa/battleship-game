@@ -1,21 +1,21 @@
 using System.Diagnostics.CodeAnalysis;
-using MediatR;
+using Buseon.Infrastructure.Abstractions;
 
 namespace frm.Infrastructure.Cqrs.Requests;
 
 [ExcludeFromCodeCoverage]
 public class RequestProcessor : IRequestProcessor
 {
-    private readonly IMediator _mediator;
+    private readonly IMyMediator _mediator;
 
-    public RequestProcessor(IMediator mediator)
+    public RequestProcessor(IMyMediator mediator)
     {
         _mediator = mediator;
     }
 
     public Task<TResponse> Process<TRequest, TResponse>(TRequest request, CancellationToken cancellationToken = default)
-        where TRequest : IRequest<TResponse>
+        where TRequest : IMyRequest<TResponse>
     {
-        return _mediator.Send(request, cancellationToken);
+        return _mediator.SendAsync(request, cancellationToken);
     }
 }

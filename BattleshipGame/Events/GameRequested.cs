@@ -1,4 +1,4 @@
-using BattleshipGame.Infrastructure.Abstractions;
+using Buseon.Infrastructure.Abstractions;
 using BattleshipGame.Models;
 using frm.Infrastructure.EventSourcingCqrs;
 

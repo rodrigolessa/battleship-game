@@ -1,4 +1,4 @@
-using MediatR;
+using Buseon.Infrastructure.Abstractions;
 
 namespace frm.Infrastructure.Cqrs.Commands;
 
@@ -11,4 +11,4 @@ public abstract class Command(
     string? applicationKey,
     string? userEmail = null!)
     : MyBaseCommand(aggregateId, idempotencyKey, sessionKey, correlationKey, sagaProcessKey, applicationKey, userEmail),
-        IRequest;
+        IMyRequest<Unit>;

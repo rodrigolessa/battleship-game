@@ -1,9 +1,9 @@
 using BattleshipGame.WebApi.Contracts.v1.Responses;
-using MediatR;
+using Buseon.Infrastructure.Abstractions;
 
 namespace BattleshipGame.WebApi.Contracts.v1.Requests.InitGame;
 
-public interface IInitGameRequestHandler : IRequestHandler<InitGameRequest, NewGameInfoResponse>
+public interface IInitGameRequestHandler : IMyRequestHandler<InitGameRequest, NewGameInfoResponse>
 {
     
 }

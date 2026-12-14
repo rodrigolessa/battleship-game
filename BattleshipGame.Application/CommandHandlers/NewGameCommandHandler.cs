@@ -1,11 +1,11 @@
 using BattleshipGame.Application.Commands.NewGame;
-using MediatR;
+using Buseon.Infrastructure.Abstractions;
 
 namespace BattleshipGame.Application.CommandHandlers;
 
-public sealed class NewGameCommandHandler : IRequestHandler<NewGameCommand>
+public sealed class NewGameCommandHandler : IMyRequestHandler<NewGameCommand, Unit>
 {
-    public Task Handle(NewGameCommand request, CancellationToken cancellationToken)
+    public Task<Unit> HandleAsync(NewGameCommand request, CancellationToken cancellationToken)
     {
         // await _gameCreationService.CreateAsync(request);
         throw new NotImplementedException();

@@ -1,13 +1,12 @@
 using BattleshipGame.Infrastructure.RequestsContext;
-using frm.Infrastructure.Cqrs.Requests;
-using MediatR;
+using Buseon.Infrastructure.Abstractions;
 
 namespace BattleshipGame.Infrastructure.PipelineBehaviors;
 
 /// <summary>
 /// Pipeline Behavior to Enrich Commands
 /// </summary>
-public class RequestContextBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
+public class RequestContextBehavior<TRequest, TResponse> : IMyPipelineBehavior<TRequest, TResponse>
     where TRequest : class
 {
     private readonly IRequestContextBundle _contextBundle;
@@ -17,10 +16,10 @@ public class RequestContextBehavior<TRequest, TResponse> : IPipelineBehavior<TRe
         _contextBundle = contextBundle;
     }
 
-    public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next,
+    public async Task<TResponse> HandleAsync(TRequest request, MyRequestHandlerDelegate<TResponse> next,
         CancellationToken cancellationToken)
     {
-        if (request is MyBaseRequest<TResponse> baseCommand)
+        if (request is IMyRequestContextProperties baseCommand)
         {
             baseCommand.ClientApplication = _contextBundle.ClientApplication;
             baseCommand.IpAddress = _contextBundle.IpAddress;

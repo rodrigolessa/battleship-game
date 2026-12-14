@@ -17,7 +17,7 @@ public class InitGameRequestHandler : IInitGameRequestHandler
         _commandPublisher = commandPublisher;
     }
 
-    public async Task<NewGameInfoResponse> Handle(InitGameRequest request, CancellationToken cancellationToken)
+    public async Task<NewGameInfoResponse> HandleAsync(InitGameRequest request, CancellationToken cancellationToken)
     {
         var gameId = GameId.New();
         var playerOneId = PlayerId.New();

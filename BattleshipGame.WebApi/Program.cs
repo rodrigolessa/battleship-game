@@ -2,8 +2,9 @@ using BattleshipGame.Infrastructure.IoC.Configurations;
 using BattleshipGame.Infrastructure.RequestsContext;
 using BattleshipGame.WebApi.Contracts.v1.Requests.InitGame;
 using BattleshipGame.WebApi.Contracts.v1.Responses;
+using Buseon.Infrastructure.Abstractions;
+using Buseon.Infrastructure.Mediator.Registration;
 using frm.Infrastructure.Cqrs.Requests;
-using MediatR;
 using OpenTelemetry.Exporter;
 using OpenTelemetry.Logs;
 
@@ -14,9 +15,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddApiVersioning( options => options.ReportApiVersions = true );
 
 // Add services to the container.
-builder.Services.AddScoped<IRequestHandler<InitGameRequest, NewGameInfoResponse>, InitGameRequestHandler>();
+builder.Services.AddMyRequestHandler<InitGameRequest, NewGameInfoResponse, InitGameRequestHandler>();
 builder.Services.AddScoped<IRequestProcessor, RequestProcessor>();
-builder.Services.AddScoped<IMediator, Mediator>();
 
 // Logging
 //builder.Services.AddLoki();
@@ -54,6 +54,7 @@ builder.Services.AddQueryValidators();
 
 // CQRS - Queries
 builder.Services.AddQueryHandlers();
+builder.Services.UseMyMediator();
 
 // CQRS - Request Context Bundle
 builder.Services.AddRequestContextHandlers();

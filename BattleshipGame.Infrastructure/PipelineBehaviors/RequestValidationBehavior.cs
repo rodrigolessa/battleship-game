@@ -1,13 +1,13 @@
-using BattleshipGame.Infrastructure.Exceptions;
+using Buseon.Infrastructure.Exceptions;
 using FluentValidation;
 using frm.Infrastructure.Cqrs.Commands;
 using frm.Infrastructure.Cqrs.Queries;
-using MediatR;
+using Buseon.Infrastructure.Abstractions;
 
 namespace BattleshipGame.Infrastructure.PipelineBehaviors;
 
-public class RequestValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
-    where TRequest : class, IBaseRequest
+public class RequestValidationBehavior<TRequest, TResponse> : IMyPipelineBehavior<TRequest, TResponse>
+    where TRequest : class, IMyRequest<TResponse>
 {
     private readonly IEnumerable<IValidator<TRequest>> _validators;
 
@@ -16,7 +16,7 @@ public class RequestValidationBehavior<TRequest, TResponse> : IPipelineBehavior<
         _validators = validators;
     }
 
-    public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next,
+    public async Task<TResponse> HandleAsync(TRequest request, MyRequestHandlerDelegate<TResponse> next,
         CancellationToken cancellationToken)
     {
         if (!_validators.Any())

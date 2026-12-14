@@ -1,11 +1,11 @@
 ﻿using System.ComponentModel.Design;
-using BattleshipGame.Infrastructure.Abstractions;
 using frm.Infrastructure.EventSourcing.Events;
-using MediatR;
+using Buseon.Infrastructure;
+using Buseon.Infrastructure.Abstractions;
 
 namespace frm.Infrastructure.EventSourcingCqrs;
 
-public class MyBaseEvent : IEvent, IRequest 
+public class MyBaseEvent : IEvent, IMyRequest<Unit>
 {
     public string EventKey { get; }
     public string IdempotencyKey { get; set; }

@@ -1,9 +1,9 @@
-using MediatR;
+using Buseon.Infrastructure.Abstractions;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BattleshipGame.WebApi.Contracts.v1.Requests.Fire;
 
-public class FireRequest : IRequest<ObjectResult>
+public class FireRequest : IMyRequest<ObjectResult>
 {
     
 }
