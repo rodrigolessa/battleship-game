@@ -1,8 +1,8 @@
-using MediatR;
+using Buseon.Infrastructure.Abstractions;
 
 namespace frm.Infrastructure.Cqrs.Queries;
 
-public interface IQuery<out TResponse> : IRequest<TResponse>
+public interface IQuery<out TResponse> : IMyRequest<TResponse>
 {
     
 }

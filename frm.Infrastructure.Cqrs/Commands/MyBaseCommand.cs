@@ -1,6 +1,8 @@
+using Buseon.Infrastructure.Abstractions;
+
 namespace frm.Infrastructure.Cqrs.Commands;
 
-public abstract class MyBaseCommand : IBaseCommand
+public abstract class MyBaseCommand : IBaseCommand, IMyRequest<Unit>
 {
     public string AggregateId { get; set; }
     public string IdempotencyKey { get; set; }

@@ -1,4 +1,4 @@
-using BattleshipGame.Infrastructure.Exceptions;
+using Buseon.Infrastructure.Exceptions;
 using frm.Infrastructure.Messaging.Configurations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
