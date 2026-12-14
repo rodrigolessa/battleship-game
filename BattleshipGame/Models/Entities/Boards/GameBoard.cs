@@ -1,5 +1,4 @@
 using frm.Infrastructure.EventSourcing.Models;
-using StronglyTypedIds;
 
 namespace BattleshipGame.Models.Entities.Boards;
 
