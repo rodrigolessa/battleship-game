@@ -25,7 +25,7 @@ Battleship Game engine with Event Sourcing, CQRS and C#
 - Event Source
 - Outbox Pattern
 - [Transactional outbox] (https://microservices.io/patterns/data/transactional-outbox.html)
-- Mediator (with MediatR)
+- Mediator Pattern (with my own implementation in Buseon.Infrastructure.Mediator)
   - Organize code around use cases with requests and handlers
   - Cross-cutting concerns with pipeline behaviors
   - Thin API endpoints (avoiding fat endpoints)
